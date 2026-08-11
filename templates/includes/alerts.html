@@ -1,0 +1,45 @@
+{% if messages %}
+
+<div class="toast-container">
+
+    {% for message in messages %}
+
+    <div class="custom-toast {{ message.tags }}">
+
+        <div class="toast-icon">
+
+            {% if message.tags == 'success' %}
+                <i class="fa fa-check-circle"></i>
+
+            {% elif message.tags == 'error' or message.tags == 'danger' %}
+                <i class="fa fa-times-circle"></i>
+
+            {% elif message.tags == 'warning' %}
+                <i class="fa fa-exclamation-circle"></i>
+
+            {% else %}
+                <i class="fa fa-info-circle"></i>
+
+            {% endif %}
+
+        </div>
+
+        <div class="toast-text">
+
+            {{ message }}
+
+        </div>
+
+        <span class="toast-close">
+
+            &times;
+
+        </span>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}

@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="section-content padding-y bg">
+<div class="container">
+<div class="row">
+
+    {% include 'includes/dashboard_sidebar.html' %}
+
+    <main class="col-md-9">
+
+        <article class="card">
+
+            <header class="card-header">
+                <strong>Bantuan & Kontak</strong>
+            </header>
+
+            <div class="card-body">
+
+                <div class="alert alert-primary">
+                    <h5>👋 Ada yang bisa kami bantu?</h5>
+                    <p class="mb-0">
+                        Jika mengalami kendala saat menggunakan ByteShop,
+                        silakan hubungi kami melalui salah satu kontak di bawah ini.
+                    </p>
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-primary text-center h-100">
+                            <div class="card-body">
+                                <h1>📧</h1>
+                                <h5>Email</h5>
+                                <p class="mb-0">
+                                    byteshopstore@gmail.com
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-success text-center h-100">
+                            <div class="card-body">
+                                <h1>📱</h1>
+                                <h5>WhatsApp</h5>
+                                <p class="mb-0">
+                                    +62 812-3456-7890
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-danger text-center h-100">
+                            <div class="card-body">
+                                <h1>📍</h1>
+                                <h5>Alamat</h5>
+                                <p class="mb-0">
+                                    Serang, Banten, Indonesia
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+                <h4>❓ Pertanyaan yang Sering Ditanyakan (FAQ)</h4>
+
+                <div class="accordion mt-4" id="faq">
+
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-link" data-toggle="collapse" data-target="#faq1">
+                                Bagaimana cara membuat akun?
+                            </button>
+                        </div>
+
+                        <div id="faq1" class="collapse show" data-parent="#faq">
+                            <div class="card-body">
+                                Klik menu <b>Daftar</b>, isi data diri, lalu tekan tombol
+                                <b>Daftar</b>.
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#faq2">
+                                Bagaimana cara membeli produk?
+                            </button>
+                        </div>
+
+                        <div id="faq2" class="collapse" data-parent="#faq">
+                            <div class="card-body">
+                                Pilih produk → Tambahkan ke Keranjang →
+                                Checkout → Isi alamat → Bayar.
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#faq3">
+                                Bagaimana cara mengubah password?
+                            </button>
+                        </div>
+
+                        <div id="faq3" class="collapse" data-parent="#faq">
+                            <div class="card-body">
+                                Masuk ke menu <b>Akun Saya → Ubah Password</b>,
+                                lalu masukkan password lama dan password baru.
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#faq4">
+                                Apakah saya harus memiliki akun untuk berbelanja?
+                            </button>
+                        </div>
+
+                        <div id="faq4" class="collapse" data-parent="#faq">
+                            <div class="card-body">
+                                Ya. Anda harus memiliki akun agar dapat melakukan
+                                pemesanan dan melihat riwayat pembelian.
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card">
+                        <div class="card-header">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#faq5">
+                                Bagaimana jika pesanan saya bermasalah?
+                            </button>
+                        </div>
+
+                        <div id="faq5" class="collapse" data-parent="#faq">
+                            <div class="card-body">
+                                Silakan hubungi admin melalui Email atau WhatsApp
+                                yang tersedia di atas. Kami akan membantu
+                                secepat mungkin.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+</div>
+</div>
+</section>
+
+{% endblock %}

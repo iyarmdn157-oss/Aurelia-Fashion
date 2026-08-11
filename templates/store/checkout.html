@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block content %}
+<section class="section-content padding-y bg">
+    <div class="container">
+
+    <!-- ============================ CHECKOUT ================================= -->
+
+    <div class="row checkout-layout">
+
+        <aside class="col-lg-7">
+
+            <div class="checkout-card checkout-address-card">
+
+                <div class="checkout-card-body">
+                    <div class="checkout-section-title">
+                        <div class="checkout-icon-circle">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Alamat Pengiriman</h4>
+                            <p>Lengkapi alamat pengiriman Anda.</p>
+                        </div>
+                    </div>
+
+                    <form action="{% url 'place_order' %}" method="post">
+                        {% csrf_token %}
+
+                        <div class="form-row checkout-form-row">
+                            <div class="col form-group checkout-form-group">
+                                <label>Nama Depan</label>
+                                <input type="text" name="first_name" class="form-control checkout-input">
+                            </div>
+                            <div class="col form-group checkout-form-group">
+                                <label>Nama Belakang</label>
+                                <input type="text" name="last_name" class="form-control checkout-input">
+                            </div>
+                        </div>
+
+                        <div class="form-row checkout-form-row">
+                            <div class="col form-group checkout-form-group">
+                                <label>Email</label>
+                                <input type="email" name="email" class="form-control checkout-input">
+                            </div>
+                            <div class="col form-group checkout-form-group">
+                                <label>Nomor HP</label>
+                                <input type="text" name="phone" class="form-control checkout-input">
+                            </div>
+                        </div>
+
+                        <div class="form-row checkout-form-row">
+                            <div class="col form-group checkout-form-group">
+                                <label>Alamat</label>
+                                <input type="text" name="address_line_1" class="form-control checkout-input">
+                            </div>
+                            <div class="col form-group checkout-form-group">
+                                <label>Detail Alamat</label>
+                                <input type="text" name="address_line_2" class="form-control checkout-input">
+                            </div>
+                        </div>
+
+                        <div class="form-row checkout-form-row">
+                            <div class="col form-group checkout-form-group">
+                                <label>Negara</label>
+                                <input type="text" name="country" class="form-control checkout-input">
+                            </div>
+                            <div class="col form-group checkout-form-group">
+                                <label>Kota</label>
+                                <input type="text" name="city" class="form-control checkout-input">
+                            </div>
+                            <div class="col form-group checkout-form-group">
+                                <label>Provinsi</label>
+                                <input type="text" name="state" class="form-control checkout-input">
+                            </div>
+                        </div>
+
+                        <div class="form-group checkout-form-group checkout-full-width">
+                            <label>Catatan Pesanan</label>
+                            <textarea
+                                name="order_note"
+                                rows="2"
+                                class="form-control checkout-input"
+                                placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+                        </div>
+
+                        <div class="form-group checkout-payment-box">
+                            <label><strong>Metode Pembayaran</strong></label>
+
+                            <div class="custom-control custom-radio checkout-radio-item">
+                                <input type="radio" id="transfer" name="payment_method" value="Transfer Bank" class="custom-control-input" checked>
+                                <label class="custom-control-label" for="transfer">Transfer Bank</label>
+                            </div>
+
+                            <div class="custom-control custom-radio checkout-radio-item">
+                                <input type="radio" id="qris" name="payment_method" value="QRIS" class="custom-control-input">
+                                <label class="custom-control-label" for="qris">QRIS</label>
+                            </div>
+
+                            <div class="custom-control custom-radio checkout-radio-item">
+                                <input type="radio" id="cod" name="payment_method" value="COD" class="custom-control-input">
+                                <label class="custom-control-label" for="cod">COD (Bayar di Tempat)</label>
+                            </div>
+                        </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <aside class="col-lg-5">
+
+            <div class="checkout-card checkout-summary-card">
+
+                <div class="checkout-card-body">
+                    <h4 class="checkout-summary-title">Ringkasan Pesanan</h4>
+
+                    <div class="checkout-items-list">
+                        {% for cart_item in cart_items %}
+                        <div class="checkout-item-row">
+                            <div class="checkout-item-product">
+                                <img src="{{ cart_item.product.images.url }}" alt="{{ cart_item.product.product_name }}">
+                                <div>
+                                    <a href="{{ cart_item.product.get_url }}" class="checkout-item-name">
+                                        {{ cart_item.product.product_name }}
+                                    </a>
+                                    <p class="checkout-item-meta">
+                                        {% if cart_item.variation.all %}
+                                            {% for item in cart_item.variation.all %}
+                                                {{ item.variation_category|capfirst }}: {{ item.variation_value|capfirst }}<br>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="checkout-item-qty">{{ cart_item.quantity }}x</div>
+                            <div class="checkout-item-price">Rp {{ cart_item.sub_total|intcomma }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="checkout-summary-box">
+                        <div class="checkout-summary-row">
+                            <span>Subtotal</span>
+                            <strong>Rp {{ total|intcomma }}</strong>
+                        </div>
+                        <div class="checkout-summary-row">
+                            <span>Ongkir</span>
+                            <strong>Gratis</strong>
+                        </div>
+                        <div class="checkout-summary-row total-row">
+                            <span>Total</span>
+                            <strong>Rp {{ total|intcomma }}</strong>
+                        </div>
+                    </div>
+
+                    <button type="submit" name="submit" class="btn btn-checkout-primary">
+                        Buat Pesanan
+                    </button>
+
+                    <a href="{% url 'store' %}" class="btn btn-checkout-secondary">
+                        Lanjut Belanja
+                    </a>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

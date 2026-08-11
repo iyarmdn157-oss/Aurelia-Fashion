@@ -1,0 +1,156 @@
+{% load static %}
+
+<header class="section-header">
+
+<nav class="navbar p-md-0 navbar-expand-sm navbar-light border-bottom">
+<div class="container">
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTop4"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarTop4">
+      <ul class="navbar-nav mr-auto">
+          <li class="nav-item dropdown">
+              <a href="#" class="nav-link"></a>
+          </li>
+
+          <li class="nav-item dropdown">
+              <a href="#" class="nav-link"></a>
+          </li>
+      </ul>
+  </div>
+
+</div>
+</nav>
+
+
+<section class="header-main border-bottom">
+<div class="container">
+
+<div class="row align-items-center">
+
+    <!-- Logo -->
+    <div class="col-lg-2 col-md-3 col-6">
+        <a href="{% url 'home' %}" class="brand-wrap">
+            <img class="logo" src="{% static 'images/logo.svg' %}" alt="Aurelia Fashion">
+        </a>
+    </div>
+
+    <!-- Kategori -->
+<div class="col-lg-5 d-none d-lg-flex justify-content-center">
+
+    <nav class="fashion-menu">
+
+    {% for category in links %}
+
+        <a href="{{ category.get_url }}">
+            {{ category.category_name|upper }}
+        </a>
+
+    {% endfor %}
+
+    <a href="{% url 'store' %}" class="sale-link">
+        SALE
+    </a>
+
+</nav>
+
+</div>
+
+    <!-- Pencarian -->
+    <div class="fashion-search">
+        <form action="{% url 'search' %}" method="GET">
+            <div class="search-box">    
+                <i class="fa fa-search search-icon"></i>
+                    <input
+                    type="text"
+                    name="keyword"
+                    placeholder="Cari fashion..."
+                    autocomplete="off">
+                    <button type="submit">
+                <i class="fa fa-search"></i>
+                    </button>
+            </div>
+    </form>
+</div>
+
+    <!-- Login / Dashboard -->
+    <div class="col-lg-2 col-sm-6 col-8 order-2 order-lg-3">
+
+        <div class="d-flex justify-content-end mb-3 mb-lg-0">
+
+            {% if user.id is None %}
+
+            <div class="widget-header">
+
+                <small class="title text-muted">
+                    Selamat Datang di Aurelia Fashion!
+                </small>
+
+                <div>
+
+                    <a href="{% url 'login' %}">
+                        Masuk
+                    </a>
+
+                    <span class="dark-transp"> | </span>
+
+                    <a href="{% url 'register' %}">
+                        Daftar
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="widget-header">
+
+                <small class="title text-muted">
+                    Halo, {{ user.first_name }}
+                </small>
+
+                <div>
+
+                    <a href="{% url 'dashboard' %}">
+                        Akun Saya
+                    </a>
+
+                    <span class="dark-transp"> | </span>
+
+                    <a href="{% url 'logout' %}">
+                        Keluar
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+            <!-- Keranjang -->
+            <a href="{% url 'cart' %}" class="widget-header pl-3 ml-3">
+
+                <div class="icon icon-sm rounded-circle border">
+                    <i class="fa fa-shopping-cart"></i>
+                </div>
+
+                <span class="badge badge-pill badge-danger notify">
+                    {{ cart_count }}
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+</section>
+
+</header>

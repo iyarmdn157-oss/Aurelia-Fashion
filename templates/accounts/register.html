@@ -1,0 +1,143 @@
+{% extends 'base_auth.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="login-wrapper">
+
+        <!-- ================= Banner ================= -->
+        <div class="login-banner">
+
+            <img src="{% static 'images/login/login-banner.png' %}" alt="Aurelia Fashion">
+
+            <div class="login-overlay"></div>
+
+            <div class="banner-content">
+
+                <h1>Aurelia Fashion</h1>
+
+                <h3>Join Our Fashion Community</h3>
+
+                <p>
+                    Bergabung sekarang dan nikmati pengalaman
+                    belanja fashion premium yang elegan,
+                    modern, dan eksklusif.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ================= Form ================= -->
+        <div class="login-form">
+
+            {% include 'includes/alerts.html' %}
+
+            <div class="form-header">
+
+                <h2>Buat Akun</h2>
+
+                <p>
+                    Lengkapi data berikut untuk membuat akun baru.
+                </p>
+
+            </div>
+
+            <form action="{% url 'register' %}" method="POST">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 form-group">
+
+                        <label>Nama Depan</label>
+
+                        {{ form.first_name }}
+
+                    </div>
+
+                    <div class="col-md-6 form-group">
+
+                        <label>Nama Belakang</label>
+
+                        {{ form.last_name }}
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 form-group">
+
+                        <label>Nomor HP</label>
+
+                        {{ form.phone_number }}
+
+                    </div>
+
+                    <div class="col-md-6 form-group">
+
+                        <label>Email</label>
+
+                        {{ form.email }}
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 form-group">
+
+                        <label>Password</label>
+
+                        {{ form.password }}
+
+                    </div>
+
+                    <div class="col-md-6 form-group">
+
+                        <label>Konfirmasi Password</label>
+
+                        {{ form.confirm_password }}
+
+                    </div>
+
+                </div>
+
+                {{ form.email.errors }}
+                {{ form.non_field_errors }}
+
+                <button type="submit" class="btn-login">
+
+                    <i class="fa fa-user-plus mr-2"></i>
+
+                    Daftar Sekarang
+
+                </button>
+
+            </form>
+
+            <div class="bottom-text">
+
+                Sudah punya akun?
+
+                <a href="{% url 'login' %}">
+
+                    Masuk Sekarang
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

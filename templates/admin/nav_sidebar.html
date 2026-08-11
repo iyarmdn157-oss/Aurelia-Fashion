@@ -1,0 +1,126 @@
+{% load i18n static %}
+{% if not is_popup and is_nav_sidebar_enabled %}
+<input type="checkbox" id="af-sidebar-toggle" class="af-sidebar-toggle-checkbox">
+<label for="af-sidebar-toggle" class="af-sidebar-toggle-btn" aria-label="{% translate 'Buka menu' %}">☰</label>
+<label for="af-sidebar-toggle" class="af-sidebar-backdrop"></label>
+<div class="sticky-top" id="af-sidebar-wrap">
+<div id="nav-sidebar">
+
+  <div class="af-side-logo">
+    <a href="{% url 'admin:index' %}">
+      <span class="af-side-logo-icon">A</span>
+      <span class="af-side-logo-text">Aurelia<em>Fashion</em></span>
+    </a>
+  </div>
+
+  <div class="af-side-nav">
+
+    {% url 'admin:index' as af_index_url %}
+    <a href="{{ af_index_url }}" class="af-side-link af-side-home {% if request.path == af_index_url %}active{% endif %}">
+      <span class="af-side-ico"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></span>
+      <span class="af-side-label">{% translate 'Beranda' %}</span>
+    </a>
+
+    {# ============ KATALOG ============ #}
+    <div class="af-side-divider">{% translate 'Katalog' %}</div>
+
+    {% for app in available_apps %}{% for model in app.models %}
+      {% if model.object_name == "Product" and model.admin_url %}
+      <a href="{{ model.admin_url }}" class="af-side-link {% if model.admin_url in request.path %}active{% endif %}">
+        <span class="af-side-ico"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+        <span class="af-side-label">{% translate 'Produk' %}</span>
+        {% if model.add_url %}<span class="af-side-add" onclick="event.stopPropagation(); window.location='{{ model.add_url }}';" title="{% translate 'Tambah Produk' %}">+</span>{% endif %}
+      </a>
+      {% endif %}
+      {% if model.object_name == "Category" and model.admin_url %}
+      <a href="{{ model.admin_url }}" class="af-side-link {% if model.admin_url in request.path %}active{% endif %}">
+        <span class="af-side-ico"><svg viewBox="0 0 24 24"><path d="M12.3 3H5a2 2 0 0 0-2 2v7.3a2 2 0 0 0 .6 1.4l8.7 8.7a2 2 0 0 0 2.8 0l7.1-7.1a2 2 0 0 0 0-2.8L13.7 3.6A2 2 0 0 0 12.3 3Z"/><circle cx="8.5" cy="8.5" r="1.1"/></svg></span>
+        <span class="af-side-label">{% translate 'Kategori' %}</span>
+        {% if model.add_url %}<span class="af-side-add" onclick="event.stopPropagation(); window.location='{{ model.add_url }}';" title="{% translate 'Tambah Kategori' %}">+</span>{% endif %}
+      </a>
+      {% endif %}
+      {% if model.object_name == "Variation" and model.admin_url %}
+      <a href="{{ model.admin_url }}" class="af-side-link {% if model.admin_url in request.path %}active{% endif %}">
+        <span class="af-side-ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span class="af-side-label">{% translate 'Variasi Produk' %}</span>
+        {% if model.add_url %}<span class="af-side-add" onclick="event.stopPropagation(); window.location='{{ model.add_url }}';" title="{% translate 'Tambah Variasi' %}">+</span>{% endif %}
+      </a>
+      {% endif %}
+    {% endfor %}{% endfor %}
+
+    {# ============ TRANSAKSI ============ #}
+    <div class="af-side-divider">{% translate 'Transaksi' %}</div>
+
+    {% for app in available_apps %}{% for model in app.models %}
+      {% if model.object_name == "Order" and model.admin_url %}
+      <a href="{{ model.admin_url }}" class="af-side-link {% if model.admin_url in request.path %}active{% endif %}">
+        <span class="af-side-ico"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg></span>
+        <span class="af-side-label">{% translate 'Pesanan' %}</span>
+      </a>
+      {% endif %}
+      {% if model.object_name == "Cart" and model.admin_url %}
+      <a href="{{ model.admin_url }}" class="af-side-link {% if model.admin_url in request.path %}active{% endif %}">
+        <span class="af-side-ico"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+        <span class="af-side-label">{% translate 'Keranjang' %}</span>
+      </a>
+      {% endif %}
+    {% endfor %}{% endfor %}
+
+    {# ============ PELANGGAN ============ #}
+    <div class="af-side-divider">{% translate 'Akun Pengguna' %}</div>
+
+    {% for app in available_apps %}{% for model in app.models %}
+      {% if model.object_name == "Account" and model.admin_url %}
+      <a href="{{ model.admin_url }}" class="af-side-link {% if model.admin_url in request.path %}active{% endif %}">
+        <span class="af-side-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+        <span class="af-side-label">{% translate 'Akun Pengguna' %}</span>
+        {% if model.add_url %}<span class="af-side-add" onclick="event.stopPropagation(); window.location='{{ model.add_url }}';" title="{% translate 'Tambah Akun' %}">+</span>{% endif %}
+      </a>
+      {% endif %}
+    {% endfor %}{% endfor %}
+
+    {# ============ LAINNYA (menu jarang dipakai, dilipat biar rapi) ============ #}
+    <details class="af-side-more">
+      <summary>
+        <span class="af-side-ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></span>
+        <span class="af-side-label">{% translate 'Lainnya' %}</span>
+      </summary>
+      {% for app in available_apps %}{% for model in app.models %}
+        {% if model.object_name != "Product" and model.object_name != "Category" and model.object_name != "Variation" and model.object_name != "Order" and model.object_name != "Cart" and model.object_name != "Account" %}
+          {% if model.admin_url %}
+          <a href="{{ model.admin_url }}" class="af-side-link af-side-model {% if model.admin_url in request.path %}active{% endif %}">
+            <span class="af-side-dot"></span>
+            <span class="af-side-label">{{ model.name }}</span>
+          </a>
+          {% else %}
+          <span class="af-side-link af-side-model af-side-disabled">
+            <span class="af-side-dot"></span>
+            <span class="af-side-label">{{ model.name }}</span>
+          </span>
+          {% endif %}
+        {% endif %}
+      {% endfor %}{% endfor %}
+    </details>
+
+  </div>
+
+  <div class="af-side-footer">
+    <a href="{% url 'home' %}" class="af-side-view-store">
+      <span class="af-side-ico"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <span class="af-side-label">{% translate 'Lihat Toko' %}</span>
+    </a>
+    <div class="af-side-profile">
+      <div class="af-side-avatar">{{ request.user.username|slice:":1"|upper }}</div>
+      <div class="af-side-profile-info">
+        <div class="af-side-profile-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+        <div class="af-side-profile-role">{% translate 'Administrator' %}</div>
+      </div>
+      <a href="{% url 'admin:logout' %}" class="af-side-logout" title="{% translate 'Keluar' %}">
+        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+      </a>
+    </div>
+  </div>
+
+</div>
+</div>
+{% endif %}

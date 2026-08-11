@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block content %}
+<style>
+    body {
+        background: #F7F8FC;
+    }
+
+    .success-shell {
+        padding: 40px 0;
+    }
+
+    .success-card,
+    .summary-card,
+    .payment-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(30, 58, 102, 0.08);
+        background: #fff;
+    }
+
+    .success-icon {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: #1E3A66;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 42px;
+    }
+
+    .text-primary-brand {
+        color: #1E3A66;
+    }
+
+    .btn-primary-brand {
+        background-color: #1E3A66;
+        border-color: #1E3A66;
+        color: #fff;
+    }
+
+    .btn-primary-brand:hover {
+        background-color: #16304f;
+        border-color: #16304f;
+        color: #fff;
+    }
+
+    .btn-outline-brand {
+        color: #1E3A66;
+        border-color: #1E3A66;
+        background: #fff;
+    }
+
+    .btn-outline-brand:hover {
+        background: #1E3A66;
+        color: #fff;
+    }
+
+    .product-row {
+        border-bottom: 1px solid #eef2f7;
+        padding: 14px 0;
+    }
+
+    .product-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .order-meta {
+        background: #F7F8FC;
+        border-radius: 14px;
+        padding: 14px;
+    }
+</style>
+
+<div class="container success-shell">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="text-center mb-4">
+                <div class="success-icon mb-3">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="mb-2 text-primary-brand">Pembayaran Berhasil</h2>
+                <p class="text-muted mb-0">Terima kasih. Pesanan Anda telah berhasil diproses dan siap kami antar.</p>
+            </div>
+
+            <div class="card success-card mb-4">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-4 text-primary-brand">Informasi Pesanan</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="order-meta">
+                                <p class="mb-1 text-muted small">Nomor Pesanan</p>
+                                <p class="mb-0 font-weight-bold">#{{ order_number }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="order-meta">
+                                <p class="mb-1 text-muted small">ID Transaksi</p>
+                                <p class="mb-0 font-weight-bold">{{ transID }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="order-meta">
+                                <p class="mb-1 text-muted small">Tanggal Pesanan</p>
+                                <p class="mb-0 font-weight-bold">{{ order.created_at }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="order-meta">
+                                <p class="mb-1 text-muted small">Status Pembayaran</p>
+                                <p class="mb-0 font-weight-bold">{{ payment.status }}</p>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <div class="order-meta">
+                                <p class="mb-1 text-muted small">Metode Pembayaran</p>
+                                <p class="mb-0 font-weight-bold">{{ payment.payment_method }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card summary-card mb-4">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-4 text-primary-brand">Ringkasan Produk</h5>
+                    {% for item in ordered_products %}
+                    <div class="product-row">
+                        <div class="row align-items-center">
+                            <div class="col-md-7 mb-3 mb-md-0">
+                                <div class="d-flex align-items-center">
+                                    <img src="{{ item.product.images.url }}" class="img-fluid rounded" alt="{{ item.product.product_name }}" style="width:76px; height:76px; object-fit:cover;">
+                                    <div class="ml-3">
+                                        <h6 class="mb-1 font-weight-bold">{{ item.product.product_name }}</h6>
+                                        {% if item.variation.all %}
+                                        <p class="text-muted mb-1 small">
+                                            {% for i in item.variation.all %}
+                                                {{ i.variation_category|capfirst }}: {{ i.variation_value|capfirst }}{% if not forloop.last %}, {% endif %}
+                                            {% endfor %}
+                                        </p>
+                                        {% endif %}
+                                        <p class="text-muted mb-0 small">Qty: {{ item.quantity }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 text-md-center mb-2 mb-md-0">
+                                <p class="text-muted small mb-1">Harga</p>
+                                <p class="font-weight-bold mb-0">Rp {{ item.product_price|intcomma }}</p>
+                            </div>
+                            <div class="col-md-3 text-md-right">
+                                <p class="text-muted small mb-1">Subtotal</p>
+                                {% widthratio item.product_price 1 item.quantity as item_subtotal %}
+                                <p class="font-weight-bold mb-0">Rp {{ item_subtotal|intcomma }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card payment-card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <div>
+                            <h5 class="mb-1 text-primary-brand">Total Pembayaran</h5>
+                            <p class="text-muted mb-0">Pesanan Anda telah dibayar penuh.</p>
+                        </div>
+                        <h3 class="mb-0 text-primary-brand font-weight-bold">Rp {{ order.order_total|intcomma }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-center">
+                <a href="{% url 'store' %}" class="btn btn-primary-brand btn-lg px-4 py-2 mb-2 mb-sm-0 mr-sm-3">Lanjut Belanja</a>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-brand btn-lg px-4 py-2">Dashboard Saya</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

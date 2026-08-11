@@ -1,0 +1,1468 @@
+/* =========================================================================
+   AURELIA FASHION — CUSTOM DJANGO ADMIN THEME
+   Selaras dengan tampilan toko (navy #142860, biru #3167eb, pink #d81b60,
+   font Inter, kartu rounded + shadow lembut).
+   ========================================================================= */
+
+@import url("https://rsms.me/inter/inter.css");
+
+:root {
+  /* Palet mengikuti warna toko: navy + putih + aksen pink (SALE),
+     sengaja dibatasi cuma 3 warna biar simpel & tidak ramai. */
+  --af-navy: #14224f;
+  --af-navy-dark: #0d1838;
+  --af-blue: #14224f;
+  --af-blue-dark: #0d1838;
+  --af-teal: #178a52;
+  --af-pink: #d6217a;
+  --af-orange: #d6217a;
+  --af-red: #d64545;
+  --af-green: #178a52;
+  --af-bg: #f5f6fa;
+  --af-card: #ffffff;
+  --af-border: #e5e7ee;
+  --af-text: #1a1a1a;
+  --af-text-muted: #6b7280;
+  --af-radius: 14px;
+  --af-radius-sm: 10px;
+  --af-shadow: 0 10px 30px rgba(20, 34, 79, 0.08);
+  --af-shadow-sm: 0 4px 12px rgba(20, 34, 79, 0.06);
+
+  /* override django admin variables where present */
+  --primary: var(--af-navy);
+  --secondary: var(--af-blue);
+  --accent: var(--af-blue);
+  --link-fg: var(--af-blue);
+  --link-hover-color: var(--af-navy);
+  --link-selected-fg: var(--af-blue-dark);
+  --hairline-color: var(--af-border);
+  --border-color: var(--af-border);
+  --primary-fg: #fff;
+  --body-fg: var(--af-text);
+  --body-bg: var(--af-bg);
+  --body-quiet-color: var(--af-text-muted);
+  --body-loud-color: var(--af-text);
+  --header-color: var(--af-text);
+  --header-branding-color: #fff;
+  --header-bg: var(--af-navy);
+  --header-link-color: var(--af-navy);
+  --breadcrumbs-fg: var(--af-text-muted);
+  --breadcrumbs-link-fg: var(--af-navy);
+  --breadcrumbs-bg: transparent;
+  --button-bg: var(--af-blue);
+  --button-fg: #fff;
+  --button-hover-bg: var(--af-blue-dark);
+  --default-button-bg: var(--af-blue);
+  --default-button-hover-bg: var(--af-blue-dark);
+  --close-button-bg: #9aa3b2;
+  --close-button-hover-bg: #6b7280;
+  --delete-button-bg: var(--af-red);
+  --delete-button-hover-bg: #d92020;
+  --object-tools-bg: var(--af-blue);
+  --object-tools-hover-bg: var(--af-blue-dark);
+}
+
+* { box-sizing: border-box; }
+
+body,
+#header,
+.module,
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+body {
+  background: var(--af-bg);
+  color: var(--af-text);
+}
+
+/* =========================== HEADER =========================== */
+
+/* Branding sekarang tinggal di logo sidebar, jadi header atas dibuat
+   menjadi bar tipis berisi info user saja supaya tidak dobel & tidak
+   ramai (mengurangi kesan "pusing" pada tampilan lama). */
+body:not(.login) #branding { display: none; }
+
+#header {
+  background: var(--af-card);
+  color: var(--af-text);
+  padding: 14px 30px;
+  border-bottom: 1px solid var(--af-border);
+  box-shadow: 0 1px 0 rgba(20,40,96,.03);
+  justify-content: flex-end;
+}
+
+body.login #header {
+  background: transparent;
+  box-shadow: none;
+}
+
+#branding h1, #branding h1 a:link, #branding h1 a:visited {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .2px;
+  font-size: 20px;
+}
+
+#branding .brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.15);
+  margin-right: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+#user-tools {
+  font-weight: 500;
+  color: var(--af-text-muted);
+  font-size: 13px;
+}
+
+#user-tools a,
+#user-tools a:link,
+#user-tools a:visited {
+  color: var(--af-blue) !important;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+
+#user-tools a:hover {
+  color: var(--af-navy) !important;
+  border-bottom-color: var(--af-navy);
+}
+
+/* =========================== BREADCRUMBS =========================== */
+
+div.breadcrumbs {
+  background: transparent;
+  color: var(--af-text-muted);
+  padding: 14px 30px 0;
+  font-size: 12.5px;
+  border: none;
+}
+
+div.breadcrumbs a,
+div.breadcrumbs a:link,
+div.breadcrumbs a:visited {
+  color: var(--af-blue) !important;
+}
+
+div.breadcrumbs a:hover {
+  color: var(--af-navy) !important;
+  text-decoration: underline;
+}
+
+/* =========================== SIDEBAR NAV (icon style) =========================== */
+/* Sidebar terinspirasi dari mockup aplikasi (logo atas, menu ikon, kartu
+   profil bawah), tapi memakai palet warna toko: navy/biru, bukan oranye. */
+
+:root {
+  --af-side-w: 250px;
+  --af-side-w-collapsed: 76px;
+}
+
+.main {
+  padding-left: var(--af-side-w);
+  position: relative;
+}
+
+body.login .main,
+body.login #header,
+body.popup .main,
+body.popup #header {
+  padding-left: 0;
+}
+
+#af-sidebar-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--af-side-w);
+  z-index: 200;
+}
+
+#nav-sidebar {
+  width: var(--af-side-w);
+  height: 100vh;
+  background: linear-gradient(180deg, var(--af-navy) 0%, var(--af-navy-dark) 100%);
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 4px 0 24px rgba(13,28,70,.18);
+
+  /* Django's bawaan CSS (nav_sidebar.css) menyembunyikan #nav-sidebar
+     secara default (left:-276px / visibility:hidden) dan hanya
+     menampilkannya lewat kelas ".shifted" pada #main via JS+localStorage.
+     Karena struktur kita membungkusnya lewat #af-sidebar-wrap, aturan
+     itu tidak pernah "dibatalkan" — jadi kita paksa selalu tampil di sini. */
+  left: 0 !important;
+  margin-left: 0 !important;
+  visibility: visible !important;
+  flex: none !important;
+}
+
+#nav-sidebar::-webkit-scrollbar { width: 6px; }
+#nav-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 6px; }
+
+/* --- Logo header --- */
+.af-side-logo {
+  padding: 22px 20px 16px;
+  flex-shrink: 0;
+}
+
+.af-side-logo a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .01em;
+}
+
+.af-side-logo-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+/* --- Nav body --- */
+.af-side-nav {
+  flex: 1 1 auto;
+  padding: 6px 14px 18px;
+}
+
+.af-side-link,
+.af-side-link:link,
+.af-side-link:visited {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,.78) !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.af-side-link:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff !important;
+}
+
+.af-side-link.active,
+.af-side-link.active:link,
+.af-side-link.active:visited {
+  background: linear-gradient(120deg, var(--af-blue), var(--af-blue-dark));
+  color: #fff !important;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(20,34,79,.35);
+}
+
+.af-side-home {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.af-side-ico {
+  width: 22px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.af-side-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- App section --- */
+.af-side-section {
+  margin-top: 14px;
+}
+
+.af-side-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  margin-bottom: 2px;
+}
+
+.af-side-app-link,
+.af-side-app-link:link,
+.af-side-app-link:visited {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55) !important;
+}
+
+.af-side-app-link:hover { color: #fff !important; }
+
+.af-side-models {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.af-side-model {
+  padding-left: 12px;
+  position: relative;
+}
+
+.af-side-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.af-side-model.active .af-side-dot { background: #fff; }
+
+.af-side-model.af-side-disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.af-side-add {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity .12s ease, background .12s ease;
+}
+
+.af-side-link:hover .af-side-add { opacity: 1; }
+.af-side-add:hover { background: rgba(255,255,255,.28); }
+
+/* --- Monogram logo --- */
+.af-side-logo-icon {
+  font-weight: 800;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+}
+
+.af-side-logo-text {
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.af-side-logo-text em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: .7;
+  margin-left: 2px;
+}
+
+/* --- Ikon garis (SVG) untuk item menu --- */
+.af-side-ico svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+/* --- Label pemisah antar kelompok menu --- */
+.af-side-divider {
+  padding: 16px 12px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+}
+
+.af-side-divider:first-child { padding-top: 6px; }
+
+/* --- Panel "Lainnya" (menu sekunder yang jarang dipakai, dilipat) --- */
+.af-side-more { margin-top: 8px; }
+
+.af-side-more summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,.55);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.af-side-more summary::-webkit-details-marker { display: none; }
+
+.af-side-more summary:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+.af-side-more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
+
+.af-side-more[open] summary::after { transform: rotate(-135deg); }
+
+.af-side-more .af-side-link {
+  font-size: 12.5px;
+  padding: 8px 12px 8px 20px;
+  color: rgba(255,255,255,.6);
+}
+
+/* --- Footer: view store + profile card --- */
+.af-side-footer {
+  flex-shrink: 0;
+  padding: 12px 14px 18px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.af-side-view-store,
+.af-side-view-store:link,
+.af-side-view-store:visited {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,.8) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 10px;
+  border: 1px dashed rgba(255,255,255,.25);
+}
+
+.af-side-view-store:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff !important;
+}
+
+.af-side-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.af-side-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--af-blue), var(--af-teal));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.af-side-profile-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.af-side-profile-name {
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.af-side-profile-role {
+  color: rgba(255,255,255,.6);
+  font-size: 11px;
+}
+
+.af-side-logout,
+.af-side-logout:link,
+.af-side-logout:visited {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.1);
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.af-side-logout:hover {
+  background: var(--af-red);
+}
+
+.toggle-nav-sidebar { display: none; }
+
+/* Collapse to icon-only rail on small screens instead of hiding entirely */
+@media (max-width: 1024px) {
+  :root { --af-side-w: var(--af-side-w-collapsed); }
+  .af-side-logo-text,
+  .af-side-label,
+  .af-side-app-link,
+  .af-side-divider,
+  .af-side-more,
+  .af-side-profile-info,
+  .af-side-view-store .af-side-label { display: none; }
+  .af-side-section-title,
+  .af-side-link,
+  .af-side-view-store,
+  .af-side-profile { justify-content: center; }
+  .af-side-profile { padding: 8px; }
+  .af-side-logout { display: none; }
+}
+
+.af-sidebar-toggle-checkbox { display: none; }
+.af-sidebar-toggle-btn, .af-sidebar-backdrop { display: none; }
+
+@media (max-width: 767px) {
+  :root { --af-side-w: 250px; }
+  .main { padding-left: 0; }
+
+  #nav-sidebar {
+    display: flex !important;
+  }
+
+  #af-sidebar-wrap {
+    transform: translateX(-100%);
+    transition: transform .22s ease;
+  }
+
+  .af-sidebar-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--af-navy);
+    color: #fff;
+    font-size: 18px;
+    z-index: 300;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    cursor: pointer;
+  }
+
+  .af-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,28,70,.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 190;
+  }
+
+  .af-sidebar-toggle-checkbox:checked ~ .af-sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .af-sidebar-toggle-checkbox:checked ~ #af-sidebar-wrap {
+    transform: translateX(0);
+  }
+
+  #header { padding-left: 64px; }
+}
+
+/* =========================== CONTENT / MODULES =========================== */
+
+#content { padding: 24px 30px 40px; }
+
+.module {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-shadow-sm);
+  margin-bottom: 24px;
+}
+
+.module h2, .module caption, .inline-group h2 {
+  background: var(--af-navy);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .03em;
+  padding: 12px 16px;
+  border-radius: var(--af-radius) var(--af-radius) 0 0;
+}
+
+.module h2 a:link, .module h2 a:visited,
+.module caption a:link, .module caption a:visited {
+  color: #fff;
+}
+
+/* =========================== DASHBOARD APP LIST =========================== */
+
+#content-main .module table th,
+#content-main .module table td {
+  padding: 12px 16px;
+}
+
+.app-list, #content-main {
+  display: block;
+}
+
+/* App list cards on the index page */
+.dashboard #content-main .module {
+  break-inside: avoid;
+}
+
+table.stats-table { border-collapse: collapse; width: 100%; }
+
+/* =========================== TABLES / CHANGELIST =========================== */
+
+#changelist {
+  background: transparent;
+}
+
+#changelist .actions {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-sm);
+  padding: 10px 14px;
+  box-shadow: var(--af-shadow-sm);
+}
+
+#toolbar {
+  padding: 0;
+  margin-bottom: 16px;
+  border: none;
+  background: transparent;
+}
+
+#changelist-search {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-shadow-sm);
+  padding: 14px 16px;
+  margin-bottom: 0;
+  display: block;
+}
+
+/* Kotak pencarian dirapikan jadi satu baris: ikon kecil + input + tombol,
+   bukan ikon besar lepas seperti bawaan Django. */
+#changelist-search > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#changelist-search label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+#changelist-search label img {
+  width: 15px !important;
+  height: 15px !important;
+  max-width: 15px;
+  max-height: 15px;
+  opacity: .5;
+  vertical-align: middle;
+}
+
+#changelist-search input[type=text],
+#toolbar #searchbar {
+  border-radius: 8px;
+  height: 36px;
+  flex: 1 1 220px;
+  min-width: 160px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+#changelist-search input[type=submit],
+#toolbar form input[type=submit] {
+  height: 36px;
+  padding: 0 18px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+#changelist-search .small.quiet {
+  font-size: 12px;
+  color: var(--af-text-muted);
+  flex-basis: 100%;
+}
+
+.results {
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius);
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--af-card);
+  box-shadow: var(--af-shadow-sm);
+}
+
+#result_list {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#result_list thead th {
+  background: #f7f9fd;
+  color: var(--af-navy);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 2px solid var(--af-border);
+  padding: 12px 14px;
+}
+
+#result_list thead th a {
+  color: var(--af-navy);
+}
+
+#result_list tbody tr {
+  transition: background .15s ease;
+}
+
+#result_list tbody tr:hover {
+  background: #f2f6ff;
+}
+
+#result_list tbody td, #result_list tbody th {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--af-border);
+  font-size: 13.5px;
+}
+
+#result_list tbody tr:last-child td,
+#result_list tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.row1 { background: var(--af-card); }
+.row2 { background: #fbfcfe; }
+
+/* filters sidebar on changelist */
+#changelist-filter {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-shadow-sm);
+}
+
+#changelist-filter h2 {
+  background: var(--af-navy);
+  color: #fff;
+  border-radius: var(--af-radius) var(--af-radius) 0 0;
+}
+
+#changelist-filter h3 {
+  color: var(--af-navy);
+  font-weight: 700;
+}
+
+#changelist-filter li.selected a {
+  color: var(--af-blue);
+  font-weight: 600;
+}
+
+.paginator {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-sm);
+  padding: 10px 14px;
+  margin-top: 14px;
+  box-shadow: var(--af-shadow-sm);
+}
+
+.paginator a:link, .paginator a:visited {
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: #eef2ff;
+  color: var(--af-blue);
+}
+
+.paginator a.end {
+  background: transparent;
+}
+
+.paginator .this-page {
+  padding: 4px 9px;
+  font-weight: 700;
+  background: var(--af-blue);
+  color: #fff;
+  border-radius: 6px;
+}
+
+/* =========================== BUTTONS =========================== */
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: var(--af-blue);
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 2px 8px rgba(49,103,235,.25);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover, a.button:hover {
+  background: var(--af-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(49,103,235,.3);
+}
+
+.button.default, input[type=submit].default, .submit-row input.default {
+  background: var(--af-navy);
+  box-shadow: 0 2px 8px rgba(20,40,96,.3);
+}
+
+.button.default:hover, input[type=submit].default:hover {
+  background: var(--af-navy-dark);
+}
+
+.deletelink {
+  background: var(--af-red) !important;
+}
+
+.deletelink:hover {
+  background: #d92020 !important;
+}
+
+.object-tools a {
+  background: var(--af-blue);
+  border-radius: 20px;
+  font-weight: 600;
+  padding: 8px 16px;
+}
+
+.object-tools a:hover {
+  background: var(--af-blue-dark);
+}
+
+.object-tools a.addlink::before {
+  filter: brightness(0) invert(1);
+}
+
+/* =========================== FORMS =========================== */
+
+.form-row, fieldset.module {
+  border-color: var(--af-border);
+}
+
+fieldset.module {
+  background: var(--af-card);
+  border-radius: var(--af-radius);
+  border: 1px solid var(--af-border);
+  box-shadow: var(--af-shadow-sm);
+  padding: 6px 0;
+}
+
+.form-row {
+  padding: 14px 16px;
+}
+
+input[type=text], input[type=password], input[type=email], input[type=url],
+input[type=number], input[type=tel], textarea, select, .vTextField {
+  border: 1px solid var(--af-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+
+input[type=text]:focus, input[type=password]:focus, textarea:focus, select:focus, .vTextField:focus {
+  border-color: var(--af-blue);
+  box-shadow: 0 0 0 3px rgba(49,103,235,.15);
+  outline: none;
+}
+
+.submit-row {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-sm);
+  box-shadow: var(--af-shadow-sm);
+}
+
+/* inlines */
+.inline-group {
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-shadow-sm);
+  border: 1px solid var(--af-border);
+}
+
+.inline-group .tabular {
+  border-radius: var(--af-radius);
+}
+
+.inline-group h2 {
+  border-radius: var(--af-radius) var(--af-radius) 0 0;
+}
+
+.inline-related h3 {
+  background: #f7f9fd;
+  color: var(--af-navy);
+  font-weight: 700;
+}
+
+/* =========================== GAMBAR DI TABEL / INLINE =========================== */
+/* Foto produk (di daftar produk, galeri, dsb.) sering diunggah beresolusi
+   besar. Tanpa batas ukuran, satu foto bisa memenuhi seluruh baris tabel
+   dan menyembunyikan kolom lain. Kita batasi jadi thumbnail kecil & rapi
+   di manapun foto itu muncul di halaman admin. */
+#result_list img,
+#changelist img,
+.results img,
+.inline-related img,
+.tabular img,
+td img,
+th img {
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+#result_list td, #result_list th {
+  vertical-align: middle;
+}
+
+/* =========================== MESSAGES / ALERTS =========================== */
+
+
+
+ul.messagelist li {
+  border-radius: var(--af-radius-sm);
+  padding: 12px 16px 12px 46px;
+  box-shadow: var(--af-shadow-sm);
+}
+
+ul.messagelist li.success {
+  background: #eef4ea var(--af-teal) url(../admin/img/icon-yes.svg) 16px 12px no-repeat;
+  background-color: #eef4ea;
+  color: #2f5c3e;
+}
+
+ul.messagelist li.warning {
+  background-color: #faf1e2;
+  color: #8a5a00;
+}
+
+ul.messagelist li.error {
+  background-color: #f9eae8;
+  color: #9c1c1c;
+}
+
+.errornote {
+  border-radius: var(--af-radius-sm);
+  border-color: var(--af-red);
+  color: #9c1c1c;
+  background: #fdeaea;
+  font-weight: 600;
+}
+
+/* =========================== LOGIN PAGE =========================== */
+
+body.login {
+  background: linear-gradient(135deg, var(--af-navy) 0%, var(--af-blue) 100%);
+  min-height: 100vh;
+}
+
+body.login #header {
+  background: transparent;
+  box-shadow: none;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+body.login #branding h1 {
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body.login #branding h1 a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+body.login #container {
+  background: transparent;
+  box-shadow: none;
+}
+
+body.login #content {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+body.login #content-main {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,.25);
+  padding: 36px 40px 30px;
+  width: 100%;
+  max-width: 380px;
+}
+
+body.login .form-row {
+  padding: 0;
+  margin-bottom: 16px;
+  /* the default admin .form-row draws a 1px hairline divider under every
+     row; on a white card that hairline reads as a faint, accidental
+     "white line" rather than an intentional element, so we drop it and
+     use spacing between fields instead. */
+  border-bottom: none;
+}
+
+body.login .form-row label {
+  display: block;
+  font-weight: 600;
+  color: var(--af-navy);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+body.login input[type=text], body.login input[type=password] {
+  width: 100%;
+  padding: 12px 14px;
+  background: #f5f7fb;
+  border: 1.5px solid #dfe4ee;
+  border-radius: var(--af-radius-sm);
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+body.login input[type=text]:focus, body.login input[type=password]:focus {
+  background: #fff;
+  border-color: var(--af-blue);
+  box-shadow: 0 0 0 3px rgba(20, 34, 79, 0.1);
+  outline: none;
+}
+
+body.login .submit-row {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 10px 0 0;
+}
+
+body.login .submit-row input {
+  width: 100%;
+  padding: 11px;
+  font-size: 15px;
+  background: var(--af-navy);
+}
+
+body.login .submit-row input:hover {
+  background: var(--af-navy-dark);
+}
+
+body.login .password-reset-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+body.login .password-reset-link a {
+  color: var(--af-blue);
+  font-weight: 500;
+}
+
+.af-logout-card {
+  text-align: center;
+  padding: 42px 40px 36px !important;
+}
+
+.af-logout-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #e6f6ec;
+  color: var(--af-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.af-logout-title {
+  color: var(--af-navy);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.af-logout-text {
+  color: var(--af-text-muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 0 0 26px;
+}
+
+.af-logout-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 11px;
+  background: var(--af-navy);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: var(--af-radius-sm);
+  text-decoration: none !important;
+  box-sizing: border-box;
+  transition: background .2s;
+}
+
+.af-logout-btn:hover {
+  background: var(--af-navy-dark);
+}
+
+/* =========================== DASHBOARD STAT CARDS =========================== */
+
+.af-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 1100px) {
+  .af-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.af-stat-card {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-shadow-sm);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.af-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--af-shadow);
+}
+
+.af-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.af-stat-icon.navy   { background: linear-gradient(135deg, var(--af-navy), var(--af-blue)); }
+.af-stat-icon.green  { background: linear-gradient(135deg, #16a672, var(--af-teal)); }
+.af-stat-icon.orange { background: linear-gradient(135deg, #e07a00, var(--af-orange)); }
+.af-stat-icon.pink   { background: linear-gradient(135deg, #a3134a, var(--af-pink)); }
+
+.af-stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--af-text);
+  line-height: 1.1;
+}
+
+.af-stat-label {
+  font-size: 12.5px;
+  color: var(--af-text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.af-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--af-navy);
+  margin: 4px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-chart-card {
+  padding: 20px 22px 10px;
+  margin-bottom: 22px;
+}
+
+.af-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 900px) {
+  .af-charts-row { grid-template-columns: 1fr; }
+}
+
+.af-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.af-app-card {
+  background: var(--af-card);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-shadow-sm);
+  overflow: hidden;
+}
+
+.af-app-card .af-app-header {
+  background: linear-gradient(120deg, var(--af-navy), var(--af-blue));
+  color: #fff;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-app-card table { width: 100%; }
+
+.af-app-card table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--af-border);
+  font-size: 13.5px;
+}
+
+.af-app-card table tr:last-child td { border-bottom: none; }
+
+.af-app-card table td a {
+  color: var(--af-text);
+  font-weight: 500;
+}
+
+.af-app-card table td a:hover { color: var(--af-blue); }
+
+.af-app-card .af-row-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.af-row-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #eef2ff;
+  color: var(--af-blue) !important;
+  margin-left: 4px;
+  font-weight: 700 !important;
+}
+
+.af-row-actions a:hover { background: var(--af-blue); color: #fff !important; }
+
+#recent-actions-module.module h2,
+#recent-actions-module h3 {
+  color: var(--af-navy);
+}
+
+#content-related .module {
+  box-shadow: var(--af-shadow-sm);
+}
+
+#content-related h3 {
+  padding: 10px 16px 4px;
+  font-weight: 700;
+  color: var(--af-navy);
+}
+
+.actionlist li {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--af-border);
+}
+
+.actionlist li:last-child { border-bottom: none; }
+
+/* =========================== KEJELASAN & KERAPIAN UMUM =========================== */
+/* Supaya halaman admin lain (form tambah/ubah, filter, dsb.) terasa lebih
+   lega dan mudah dibaca — tidak sesak seperti tampilan bawaan Django. */
+
+#content h1,
+.content-title h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--af-navy);
+  margin-bottom: 4px;
+}
+
+#content-main > h2,
+fieldset.module h2 {
+  font-size: 13px;
+}
+
+.help, p.help, form .help, div.help {
+  color: var(--af-text-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+fieldset.module {
+  margin-bottom: 20px;
+}
+
+fieldset.module h2 {
+  margin: 0;
+}
+
+.form-row + .form-row {
+  border-top: 1px solid var(--af-border);
+}
+
+label {
+  font-weight: 600;
+  color: var(--af-text);
+  font-size: 13px;
+}
+
+/* Filter kanan pada halaman daftar — dirapikan supaya tidak menyatu jadi
+   satu blok padat */
+#changelist-filter li {
+  padding: 3px 0;
+}
+
+#changelist-filter h3 {
+  margin: 14px 16px 6px;
+}
+
+#changelist-filter > h2 {
+  margin-bottom: 0;
+}
+
+#changelist-filter ul {
+  margin: 0 0 6px;
+  padding: 0 16px;
+}
+
+/* Baris aksi massal (actions) sering terasa padat — beri nafas */
+#changelist .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Object tools (tombol "Tambah") dipindah dari pojok atas yang mengambang
+   (bawaan Django pakai float:right + margin-top:-48px, sehingga di tema
+   ini sering terlihat "nyasar", tidak sejajar dengan judul halaman).
+   Sekarang didudukkan sejajar tepat di sebelah judul lewat wrapper
+   ".af-title-row" (lihat templates/admin/change_list.html), berlaku di
+   semua halaman daftar: Produk, Kategori, Variasi Produk, Pelanggan, dst. */
+.af-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.af-title-row h1 {
+  margin-bottom: 0;
+}
+
+.object-tools {
+  float: none;
+  position: static;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.object-tools li {
+  float: none;
+  height: auto;
+  margin-left: 0;
+}
+
+.object-tools a:link, .object-tools a:visited {
+  float: none;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .af-title-row { align-items: flex-start; }
+}
+
+/* Tab/hover fokus lebih jelas untuk aksesibilitas */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--af-blue);
+  outline-offset: 2px;
+}
+
+/* Info bar kecil di atas (welcome, ganti bahasa dsb.) dirapatkan */
+#content { padding-top: 18px; }

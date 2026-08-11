@@ -1,0 +1,116 @@
+{% extends 'base_auth.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="login-wrapper">
+
+        <!-- ================= Banner ================= -->
+        <div class="login-banner">
+
+            <img src="{% static 'images/login/login-banner.png' %}" alt="Aurelia Fashion">
+
+            <div class="login-overlay"></div>
+
+            <div class="banner-content">
+
+                <h1>Aurelia Fashion</h1>
+
+                <h3>Discover Your Style</h3>
+
+                <p>
+                    Temukan koleksi fashion premium dengan desain elegan,
+                    modern, dan berkualitas untuk melengkapi gaya terbaikmu.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ================= Form ================= -->
+        <div class="login-form">
+
+            {# {% include 'includes/alerts.html' %} #}
+
+            <div class="form-header">
+
+                <h2>Masuk</h2>
+
+                <p>
+                    Selamat datang kembali.
+                    Silakan masuk ke akun Anda.
+                </p>
+
+            </div>
+
+            <form action="{% url 'login' %}" method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Masukkan email"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Masukkan password"
+                        required>
+
+                </div>
+
+                <div class="d-flex justify-content-end mb-4">
+
+                    <a href="{% url 'forgotPassword' %}" class="forgot-link">
+
+                        Lupa Password?
+
+                    </a>
+
+                </div>
+
+                <button type="submit" class="btn-login">
+
+                    <i class="fa fa-sign-in-alt mr-2"></i>
+
+                    Masuk
+
+                </button>
+
+            </form>
+
+            <div class="bottom-text">
+
+                Belum punya akun?
+
+                <a href="{% url 'register' %}">
+
+                    Daftar Sekarang
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

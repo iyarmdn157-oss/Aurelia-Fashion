@@ -1,0 +1,311 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block content %}
+<section class="section-content padding-y bg">
+    <div class="container">
+
+    <!-- ============================ KERANJANG BELANJA ================================= -->
+
+    {% if not cart_items %}
+
+        <h3 class="text-center">
+            Keranjang belanja Anda masih kosong.
+        </h3>
+
+        <br>
+
+        <div class="text-center">
+            <a href="{% url 'store' %}" class="btn btn-primary">
+                Lanjut Belanja
+            </a>
+        </div>
+
+    {% else %}
+
+    <div class="row">
+
+        <aside class="col-lg-9">
+
+            <div class="card">
+
+                <table class="table table-borderless table-shopping-cart">
+
+                    <thead class="text-muted">
+
+                    <tr class="small text-uppercase">
+
+                        <th scope="col">Produk</th>
+                        <th scope="col" width="120">Jumlah</th>
+                        <th scope="col" width="120">Harga</th>
+                        <th scope="col" class="text-right" width="200"></th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for cart_item in cart_items %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="d-flex align-items-center">
+
+                                <input
+                                    type="checkbox"
+                                    class="cart-checkbox mr-3"
+                                    value="{{ cart_item.id }}"
+                                    data-item-id="{{ cart_item.id }}"
+                                    data-subtotal="{{ cart_item.sub_total }}"
+                                    {% if cart_item.selected %}checked{% endif %}>
+
+                            <figure class="itemside align-items-center">
+
+                                <div class="aside">
+                                    <img src="{{ cart_item.product.images.url }}" class="img-sm">
+                                </div>
+
+                                <figcaption class="info">
+
+                                    <a href="{{ cart_item.product.get_url }}" class="title text-dark">
+                                        {{ cart_item.product.product_name }}
+                                    </a>
+
+                                    <p class="text-muted small">
+
+                                        {% if cart_item.variation.all %}
+
+                                            {% for item in cart_item.variation.all %}
+
+                                                {{ item.variation_category|capfirst }} :
+                                                {{ item.variation_value|capfirst }}
+
+                                                <br>
+
+                                            {% endfor %}
+
+                                        {% endif %}
+
+                                    </p>
+
+                                </figcaption>
+
+                            </figure>
+
+                        </td>
+
+                        <td>
+
+                            <div class="col">
+
+                                <div class="input-group input-spinner">
+
+                                    <div class="input-group-prepend">
+
+                                        <a href="{% url 'remove_cart' cart_item.product.id cart_item.id %}"
+                                           class="btn btn-light">
+
+                                            <i class="fa fa-minus"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           value="{{ cart_item.quantity }}">
+
+                                    <div class="input-group-append">
+
+                                        <form action="{% url 'add_cart' cart_item.product.id %}" method="post">
+
+                                            {% csrf_token %}
+
+                                            {% for item in cart_item.variation.all %}
+                                                <input type="hidden"
+                                                       name="{{ item.variation_category|lower }}"
+                                                       value="{{ item.variation_value|capfirst }}">
+                                            {% endfor %}
+
+                                            <button class="btn btn-light" type="submit">
+                                                <i class="fa fa-plus"></i>
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <div class="price-wrap">
+
+                                <var class="price">
+                                        Rp {{ cart_item.sub_total|intcomma }}
+                                    </var>
+
+                                    <small class="text-muted">
+
+                                        Rp {{ cart_item.product.price|intcomma }} / produk
+                            </div>
+
+                        </td>
+
+                        <td class="text-right">
+
+                            <a href="{% url 'remove_cart_item' cart_item.product.id cart_item.id %}"
+                               class="btn btn-danger">
+
+                                Hapus
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </aside>
+
+
+        <aside class="col-lg-3">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <dl class="dlist-align">
+
+                        <dt>Total Harga :</dt>
+
+                        <dd class="text-right">
+                            Rp <span id="cart-total">{{ total|intcomma }}</span>
+                        </dd>
+
+                    </dl>
+
+                    <dl class="dlist-align">
+
+                        <dt>Total Pembayaran :</dt>
+
+                        <dd class="text-right text-dark">
+
+                            <strong>
+                                Rp <span id="cart-grand-total">{{ grand_total|intcomma }}</span>
+                            </strong>
+
+                        </dd>
+
+                    </dl>
+
+                    <hr>
+
+                    <div class="payment-methods">
+                        <p><strong>Metode Pembayaran</strong></p>
+                        <div class="payment-item">🏦 Transfer Bank</div>
+                        <div class="payment-item">📱 QRIS</div>
+                        <div class="payment-item">💵 COD (Bayar di Tempat)</div>
+                    </div>
+
+                    <a href="{% url 'checkout' %}" class="btn checkout-btn mb-3">
+                        Checkout
+                    </a>
+
+                   <a href="{% url 'store' %}" class="btn btn-outline-primary btn-block">
+                        Lanjut Belanja
+                    </a>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    {% endif %}
+
+    </div>
+
+</section>
+
+<script>
+    function formatRupiah(angka) {
+        return angka.toLocaleString('id-ID');
+    }
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function hitungUlangTotal() {
+        let total = 0;
+
+        document.querySelectorAll('.cart-checkbox').forEach(function (checkbox) {
+            if (checkbox.checked) {
+                total += parseFloat(checkbox.dataset.subtotal || 0);
+            }
+        });
+
+        const totalEl = document.getElementById('cart-total');
+        const grandTotalEl = document.getElementById('cart-grand-total');
+
+        if (totalEl) totalEl.textContent = formatRupiah(total);
+        if (grandTotalEl) grandTotalEl.textContent = formatRupiah(total);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Hitung total sesuai checkbox yang sudah tercentang saat halaman dimuat
+        hitungUlangTotal();
+
+        document.querySelectorAll('.cart-checkbox').forEach(function (checkbox) {
+            checkbox.addEventListener('change', function () {
+                // Update total secara langsung di tampilan
+                hitungUlangTotal();
+
+                // Simpan status centang ke server (kalau user sudah login)
+                const itemId = this.dataset.itemId;
+                const csrftoken = getCookie('csrftoken');
+
+                fetch(`/cart/toggle-item/${itemId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                }).catch(function () {
+                    // Diamkan saja kalau gagal (misal user belum login),
+                    // total di tampilan tetap sudah benar
+                });
+            });
+        });
+    });
+</script>
+
+{% endblock %}

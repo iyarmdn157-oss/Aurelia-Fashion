@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block content %}
+<!-- ========================= SECTION MAIN ========================= -->
+<section class="section-main padding-y">
+<div class="container">
+
+    <div id="homeCarousel" class="carousel slide rounded"
+         data-ride="carousel"
+         data-interval="3000">
+
+        <ol class="carousel-indicators">
+            <li data-target="#homeCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#homeCarousel" data-slide-to="1"></li>
+            <li data-target="#homeCarousel" data-slide-to="2"></li>
+        </ol>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="{% static 'images/banners/banner1.png' %}"
+                     class="d-block w-100 home-carousel-img"
+                     alt="Banner 1">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/banners/banner3.png' %}"
+                     class="d-block w-100 home-carousel-img"
+                     alt="Banner 2">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/banners/banner2.png' %}"
+                     class="d-block w-100 home-carousel-img"
+                     alt="Banner 2">
+            </div>
+
+        </div>
+
+        <a class="carousel-control-prev"
+           href="#homeCarousel"
+           role="button"
+           data-slide="prev">
+
+            <span class="carousel-control-prev-icon"></span>
+
+        </a>
+
+        <a class="carousel-control-next"
+           href="#homeCarousel"
+           role="button"
+           data-slide="next">
+
+            <span class="carousel-control-next-icon"></span>
+
+        </a>
+
+    </div>
+
+</div>
+</section>
+<!-- ========================= END MAIN ========================= -->
+<!-- ========================= CATEGORY ========================= -->
+
+<section class="category-section py-2">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2>Belanja Berdasarkan Kategori</h2>
+
+<p class="text-muted">
+
+Temukan koleksi fashion terbaik sesuai gaya Anda
+
+</p>
+
+</div>
+
+<div class="row">
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<a href="#" class="category-card">
+
+<img src="{% static 'images/categories/women.png' %}">
+
+<div class="category-title">
+
+WANITA
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<a href="#" class="category-card">
+
+<img src="{% static 'images/categories/man.png' %}">
+
+<div class="category-title">
+
+PRIA
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<a href="#" class="category-card">
+
+<img src="{% static 'images/categories/sepatu.png' %}">
+
+<div class="category-title">
+
+SEPATU
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-lg-3 col-md-6 mb-4">
+
+<a href="#" class="category-card">
+
+<img src="{% static 'images/categories/bag.png' %}">
+
+<div class="category-title">
+
+TAS
+
+</div>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= END CATEGORY ========================= -->
+<!-- ========================= SECTION  ========================= -->
+<section class="section-name padding-y-sm">
+<div class="container">
+
+<header class="section-heading d-flex justify-content-between align-items-center">
+    <h3 class="section-title">Produk Terlaris</h3>
+
+    <a href="{% url 'store' %}" class="btn btn-outline-primary lihat-semua-btn">
+        Lihat Semua →
+    </a>
+</header>
+
+
+<div class="row">
+
+{% for product in products %}
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+
+<div class="zalora-card">
+
+    <div class="product-img">
+
+        <a href="{{ product.get_url }}">
+            <img src="{{ product.images.url }}">
+        </a>
+
+        <i class="far fa-heart wishlist"></i>
+
+    </div>
+
+    <div class="product-info">
+
+        <small class="brand">
+            AURELIA
+        </small>
+
+        <a href="{{ product.get_url }}" class="title">
+
+            {{ product.product_name }}
+
+        </a>
+
+        <div class="rating">
+
+            ⭐⭐⭐⭐⭐
+
+            <span>({{ product.countReview }})</span>
+
+        </div>
+
+        <div class="price">
+
+            Rp {{ product.price|intcomma }}
+
+        </div>
+
+        <a href="{% url 'add_cart' product.id %}" class="btn-cart">
+
+            <i class="fas fa-shopping-cart"></i>
+
+            Tambah ke Keranjang
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endfor %}
+</div><!-- container // -->
+</section>
+<!-- ========================= SECTION END ========================= -->
+<section class="about-aurelia py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="about-title">
+Tentang Aurelia Fashion
+</h2>
+
+<p class="about-subtitle">
+Fashion modern untuk wanita dan pria dengan kualitas terbaik, harga terjangkau, dan pengalaman belanja yang nyaman.
+</p>
+
+</div>
+
+<div class="row text-center">
+
+<div class="col-md-3 mb-4">
+
+<div class="about-box">
+
+<i class="fa fa-diamond"></i>
+
+<h5>Produk Original</h5>
+
+<p>
+Semua produk dijamin berkualitas dan terpercaya.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="about-box">
+
+<i class="fa fa-truck"></i>
+
+<h5>Gratis Ongkir</h5>
+
+<p>
+Gratis ongkir untuk pembelian tertentu.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="about-box">
+
+<i class="fa fa-refresh"></i>
+
+<h5>Retur Mudah</h5>
+
+<p>
+Pengembalian produk hingga 14 hari.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="about-box">
+
+<i class="fa fa-lock"></i>
+
+<h5>Pembayaran Aman</h5>
+
+<p>
+Berbagai metode pembayaran yang aman.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+{% endblock %}

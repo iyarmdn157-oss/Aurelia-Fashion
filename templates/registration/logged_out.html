@@ -1,0 +1,49 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" type="text/css" href="{% static 'admin/css/login.css' %}">
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+
+{% block usertools %}{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block branding %}
+<h1 id="site-name" style="width:100%;">
+    <span class="brand-icon" style="width:44px;height:44px;font-size:22px;border-radius:12px;">A</span>
+    <div style="display:block; margin-top:10px; font-size:20px;">Aurelia Fashion</div>
+    <div style="display:block; font-size:12.5px; font-weight:400; opacity:.75; margin-top:2px;">Panel Administrator</div>
+</h1>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="af-logout-card">
+
+    <div class="af-logout-icon">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+             stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"></path>
+        </svg>
+    </div>
+
+    <h2 class="af-logout-title">{% translate "Anda Berhasil Keluar" %}</h2>
+
+    <p class="af-logout-text">
+        {% translate "Terima kasih telah menggunakan Panel Administrator Aurelia Fashion hari ini." %}
+    </p>
+
+    <a href="{% url 'admin:index' %}" class="af-logout-btn">
+        {% translate "Masuk Kembali" %}
+    </a>
+
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+<aside class="col-lg-3 col-md-4">
+
+    <div class="dashboard-sidebar">
+
+        <div class="dashboard-user">
+
+            <div class="dashboard-user-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+            <h5>{{ user.full_name }}</h5>
+            <p>{{ user.email }}</p>
+
+        </div>
+
+        <ul class="dashboard-menu">
+
+            <li>
+                <a href="{% url 'dashboard' %}"
+                   class="{% if '/accounts/' == request.path %}active{% endif %}">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_orders' %}"
+                   class="{% if '/my_orders/' in request.path %}active{% endif %}">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Riwayat Pesanan</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'edit_profile' %}"
+                   class="{% if '/edit_profile/' in request.path %}active{% endif %}">
+                    <i class="fas fa-user-edit"></i>
+                    <span>Edit Profil</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'change_password' %}"
+                   class="{% if '/change_password/' in request.path %}active{% endif %}">
+                    <i class="fas fa-lock"></i>
+                    <span>Ubah Password</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'help_contact' %}"
+                   class="{% if '/help/' in request.path %}active{% endif %}">
+                    <i class="fas fa-headset"></i>
+                    <span>Bantuan</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <a href="{% url 'logout' %}" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            Keluar
+        </a>
+
+    </div>
+
+</aside>

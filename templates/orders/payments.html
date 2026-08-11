@@ -1,0 +1,355 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block content %}
+
+<section class="section-content padding-y bg">
+
+<div class="container">
+
+    <div class="row">
+
+        <!-- DETAIL PESANAN -->
+        <aside class="col-lg-8">
+
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">Alamat Pengiriman</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>Nama:</strong> {{ order.full_name }}</p>
+
+                    <p><strong>Alamat:</strong> {{ order.full_address }}</p>
+
+                    <p><strong>Kota:</strong> {{ order.city }}</p>
+
+                    <p><strong>Provinsi:</strong> {{ order.state }}</p>
+
+                    <p><strong>Negara:</strong> {{ order.country }}</p>
+
+                    <p><strong>Email:</strong> {{ order.email }}</p>
+
+                    <p><strong>No. HP:</strong> {{ order.phone }}</p>
+
+                    {% if order.order_note %}
+                        <hr>
+                        <strong>Catatan Pesanan</strong>
+                        <br>
+                        {{ order.order_note }}
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- METODE PEMBAYARAN -->
+
+            <div class="card mb-3">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">Metode Pembayaran</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if order.payment_method == 'Transfer Bank' %}
+
+                        <div class="alert alert-info">
+
+                            <h5>Transfer Bank</h5>
+
+                            <hr>
+
+                            <b>Bank BCA</b><br>
+
+                            No. Rekening
+
+                            <h4>1234567890</h4>
+
+                            a.n ByteShop Indonesia
+
+                        </div>
+
+                    {% elif order.payment_method == 'QRIS' %}
+
+                        <div class="card shadow-sm border-0 rounded-4 mt-4">
+
+    <div class="card-body text-center p-5">
+
+        <h3 class="mb-3">
+            <i class="fas fa-qrcode text-primary"></i>
+            Pembayaran QRIS
+        </h3>
+
+        <p class="text-muted mb-4">
+            Scan QR Code berikut menggunakan aplikasi
+            Mobile Banking atau E-Wallet.
+        </p>
+
+        <img src="{% static 'images/qris.jpeg' %}"
+             class="img-fluid mb-4"
+             style="width:260px;">
+
+        <h5 class="mb-1">Total Pembayaran</h5>
+
+        <h2 class="font-weight-bold text-primary">
+            Rp {{ grand_total|intcomma }}
+        </h2>
+
+        <small class="text-muted">
+            Setelah pembayaran berhasil klik tombol
+            <b>Selesaikan Pembayaran</b>
+        </small>
+
+    </div>
+
+</div>
+
+                    {% elif order.payment_method == 'COD' %}
+
+                        <div class="alert alert-success">
+
+                            <h5>COD (Bayar di Tempat)</h5>
+
+                            Pembayaran dilakukan ketika pesanan diterima.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- PRODUK -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">Produk yang Dibeli</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>Produk</th>
+
+                            <th>Jumlah</th>
+
+                            <th>Subtotal</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        {% for cart_item in cart_items %}
+
+                        <tr>
+
+                            <td>
+
+                                <img src="{{ cart_item.product.images.url }}"
+                                     width="60">
+
+                                {{ cart_item.product.product_name }}
+
+                                <br>
+
+                                <small>
+
+                                {% for item in cart_item.variation.all %}
+
+                                    {{ item.variation_category }}
+
+                                    :
+
+                                    {{ item.variation_value }}
+
+                                    <br>
+
+                                {% endfor %}
+
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                {{ cart_item.quantity }}
+
+                            </td>
+
+                            <td>
+
+                                Rp {{ cart_item.sub_total|intcomma }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- RINGKASAN -->
+
+        <aside class="col-lg-4">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h5>Ringkasan Pembayaran</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        Total Harga
+
+                        <span class="float-right">
+
+                            Rp {{ total|intcomma }}
+
+                        </span>
+
+                    </p>
+
+                    <h4>
+
+                        Total
+
+                        <span class="float-right">
+
+                            Rp {{ grand_total|intcomma }}
+
+                        </span>
+
+                    </h4>
+
+                    <br>
+
+                    <input type="hidden" id="order-number" value="{{ order.order_number }}">
+                    <input type="hidden" id="order-payment-method" value="{{ order.payment_method }}">
+
+                    <button
+                        id="payment-button"
+                        class="btn btn-success btn-block"
+                        type="button">
+
+                        Selesaikan Pembayaran
+
+                    </button>
+
+                    <br>
+                    <script>
+                    function getCookie(name) {
+                        let cookieValue = null;
+                        if (document.cookie && document.cookie !== '') {
+                            const cookies = document.cookie.split(';');
+                            for (let i = 0; i < cookies.length; i++) {
+                                const cookie = cookies[i].trim();
+                                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                    break;
+                                }
+                            }
+                        }
+                        return cookieValue;
+                    }
+
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const button = document.getElementById('payment-button');
+                        const csrftoken = getCookie('csrftoken');
+                        const orderID = document.getElementById('order-number').value;
+                        const payment_method = document.getElementById('order-payment-method').value;
+                        const orderData = {
+                            id: orderID,
+                            status: 'Success'
+                        };
+
+                        button.addEventListener('click', function(event) {
+                            event.preventDefault();
+
+                            fetch('{% url 'payments' %}', {
+                                method: 'POST',
+                                credentials: 'same-origin',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': csrftoken,
+                                },
+                                body: JSON.stringify({
+                                    orderID: orderID,
+                                    transID: orderData.id,
+                                    payment_method: payment_method,
+                                    status: orderData.status
+                                })
+                            })
+                            .then(response => {
+                                console.log('payments response', response);
+                                if (!response.ok) {
+                                    return response.text().then(text => {
+                                        console.error('payments response body', text);
+                                        throw new Error('HTTP ' + response.status);
+                                    });
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                console.log('payments data', data);
+                                if (data.order_number && data.transID) {
+                                    window.location.href = '{% url 'order_complete' %}?order_number=' + data.order_number + '&payment_id=' + data.transID;
+                                } else {
+                                    console.error('Invalid payment response', data);
+                                }
+                            })
+                            .catch(error => {
+                                console.error('fetch payments error', error);
+                            });
+                        });
+                    });
+                    </script>
+
+                    <a href="{% url 'store' %}"
+                       class="btn btn-outline-primary btn-block">
+
+                        Kembali Belanja
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock %}

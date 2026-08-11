@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block content %}
+<section class="product-page-shell">
+  <div class="product-page-container">
+
+    <div class="product-page-top">
+      <div class="card product-gallery-card">
+        <div class="gallery-hero">
+          <img src="{{ single_product.images.url }}" alt="{{ single_product.product_name }}">
+        </div>
+        <div class="gallery-thumbs">
+          <button type="button" class="gallery-thumb-item active">
+            <img src="{{ single_product.images.url }}" alt="Thumbnail Produk">
+          </button>
+          {% for i in product_gallery %}
+          <button type="button" class="gallery-thumb-item">
+            <img src="{{ i.image.url }}" alt="Thumbnail Produk">
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card product-details-card">
+        <div class="detail-badges">
+          <span class="badge badge-pill">✔ Original</span>
+          <span class="badge badge-pill">🚚 Gratis Ongkir</span>
+          <span class="badge badge-pill">🔥 Best Seller</span>
+          {% if single_product.stock > 0 %}
+          <span class="badge badge-pill">✔ Stok tersedia</span>
+          {% else %}
+          <span class="badge badge-pill" style="background:#fff2f2;color:#b42318;">✖ Stok habis</span>
+          {% endif %}
+        </div>
+
+        <h1 class="product-title">{{ single_product.product_name }}</h1>
+
+        <div class="product-rating-row">
+          <div class="rating-stars">
+            <i class="fa fa-star{% if single_product.averageReview < 0.5 %}-o{% elif single_product.averageReview >= 0.5 and single_product.averageReview < 1 %}-half-o {% endif %}"></i>
+            <i class="fa fa-star{% if single_product.averageReview < 1.5 %}-o{% elif single_product.averageReview >= 1.5 and single_product.averageReview < 2 %}-half-o {% endif %}"></i>
+            <i class="fa fa-star{% if single_product.averageReview < 2.5 %}-o{% elif single_product.averageReview >= 2.5 and single_product.averageReview < 3 %}-half-o {% endif %}"></i>
+            <i class="fa fa-star{% if single_product.averageReview < 3.5 %}-o{% elif single_product.averageReview >= 3.5 and single_product.averageReview < 4 %}-half-o {% endif %}"></i>
+            <i class="fa fa-star{% if single_product.averageReview < 4.5 %}-o{% elif single_product.averageReview >= 4.5 and single_product.averageReview < 5 %}-half-o {% endif %}"></i>
+          </div>
+          <span class="review-count">{{ single_product.countReview }} Ulasan</span>
+        </div>
+
+        <div class="price-card">
+          <span class="price-label">HARGA</span>
+          <div class="price-value">Rp {{ single_product.price|intcomma }}</div>
+        </div>
+
+        <p class="product-summary">{{ single_product.description }}</p>
+
+        <div class="feature-pill-grid">
+          {% if single_product.stock > 0 %}
+          <span class="feature-pill">✔ Stok tersedia</span>
+          {% else %}
+          <span class="feature-pill" style="background:#fff2f2;color:#b42318;">✖ Stok habis</span>
+          {% endif %}
+          <span class="feature-pill">🚚 Pengiriman cepat</span>
+          <span class="feature-pill">🛡 Garansi Original</span>
+        </div>
+
+        <form action="{% url 'add_cart' single_product.id %}" method="POST" class="purchase-form">
+          {% csrf_token %}
+
+          <div class="variant-grid">
+            <div class="variant-field">
+              <label for="select-color">Pilih Warna</label>
+              <select id="select-color" name="color" class="variant-select" required>
+                <option value="" disabled selected>Pilih</option>
+                {% for i in single_product.variation_set.colors %}
+                <option value="{{ i.variation_value | lower }}">{{ i.variation_value | capfirst }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="variant-field">
+              <label for="select-size">Pilih Ukuran</label>
+              <select id="select-size" name="talla" class="variant-select" required>
+                <option value="" disabled selected>Pilih</option>
+                {% for i in single_product.variation_set.tallas %}
+                <option value="{{ i.variation_value | lower }}">{{ i.variation_value | capfirst }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="quantity-card">
+            <label>Jumlah</label>
+            <div class="quantity-control">
+              <button type="button" class="quantity-button qty-minus" aria-label="Kurangi jumlah">−</button>
+              <input type="number" name="quantity" value="1" min="1" max="999" class="quantity-input" id="qty-input">
+              <button type="button" class="quantity-button qty-plus" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button type="submit" class="btn btn-primary-action" {% if single_product.stock <= 0 %}disabled aria-disabled="true"{% endif %}>Tambah ke Keranjang</button>
+            <button type="submit" formaction="{% url 'buy_now' single_product.id %}" class="btn btn-secondary-action">Beli Sekarang</button>
+          </div>
+          {% if single_product.stock <= 0 %}
+          <div class="stock-alert">Maaf, stok produk ini sedang habis.</div>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+
+    <div class="product-page-bottom">
+      <div class="card review-write-card">
+        <div class="review-card-header">
+          <span class="section-label">Tulis Ulasan</span>
+          <h2>Beri penilaian pada produk ini</h2>
+          <p class="section-note">Bagikan pengalamanmu agar pembeli lain lebih percaya.</p>
+        </div>
+
+        <form method="POST" action="{% url 'submit_review' single_product.id %}" class="review-form">
+          {% csrf_token %}
+
+          <div class="review-field">
+            <label>Rating</label>
+            <div class="review-rating-input">
+              <input type="radio" name="rating" value="5" id="rating5">
+              <label for="rating5" title="5 Stars"></label>
+              <input type="radio" name="rating" value="4" id="rating4">
+              <label for="rating4" title="4 Stars"></label>
+              <input type="radio" name="rating" value="3" id="rating3">
+              <label for="rating3" title="3 Stars"></label>
+              <input type="radio" name="rating" value="2" id="rating2">
+              <label for="rating2" title="2 Stars"></label>
+              <input type="radio" name="rating" value="1" id="rating1">
+              <label for="rating1" title="1 Star"></label>
+            </div>
+          </div>
+
+          <div class="review-field">
+            <label for="review-subject">Judul Ulasan</label>
+            <input id="review-subject" type="text" name="subject" class="input-field" placeholder="Contoh: Nyaman dipakai sehari-hari">
+          </div>
+
+          <div class="review-field review-textarea-field">
+            <label for="review-message">Komentar</label>
+            <textarea id="review-message" name="review" rows="5" maxlength="800" class="textarea-field" placeholder="Tulis ulasan Anda di sini..."></textarea>
+            <div class="textarea-hint">0 / 800 karakter</div>
+          </div>
+
+          {% if user.is_authenticated %}
+            {% if orderproduct %}
+            <div class="review-submit-wrap">
+              <button type="submit" class="btn btn-primary btn-lg btn-block btn-review-submit">
+                <i class="fas fa-paper-plane"></i> Kirim Ulasan
+              </button>
+            </div>
+            {% else %}
+            <div class="review-alert info-card">
+              <div class="info-icon">i</div>
+              <div>
+                <p class="info-title">Akses review terbatas</p>
+                <p class="info-text">Anda harus membeli produk ini terlebih dahulu sebelum memberikan ulasan.</p>
+              </div>
+            </div>
+            {% endif %}
+          {% else %}
+          <div class="review-alert info-card">
+            <div class="info-icon">i</div>
+            <div>
+              <p class="info-title">Silakan login terlebih dahulu</p>
+              <p class="info-text">Silakan login terlebih dahulu untuk memberikan ulasan.</p>
+              <a href="{% url 'login' %}" class="btn btn-login-link">Login</a>
+            </div>
+          </div>
+          {% endif %}
+
+          {# {% include 'includes/alerts.html' %} #}
+        </form>
+      </div>
+
+      <div class="card review-list-card">
+        <div class="review-list-header">
+          <div>
+            <span class="section-label">Ulasan Pembeli</span>
+            <h2>Ulasan Pembeli Terverifikasi</h2>
+          </div>
+          <span class="review-count-header">{{ single_product.countReview }} Ulasan</span>
+        </div>
+
+        {% if reviews %}
+        <div class="review-items">
+          {% for review in reviews %}
+          <article class="review-item">
+            <div class="review-author-row">
+              <div class="review-avatar">{{ review.user.full_name|slice:":1" }}</div>
+              <div class="review-author-meta">
+                <p class="review-author-name">{{ review.user.full_name }}</p>
+                <span class="review-date">{{ review.updated_at }}</span>
+              </div>
+            </div>
+            <div class="review-stars">
+              {% for i in "12345"|make_list %}
+                {% if review.rating|default:0 >= forloop.counter %}
+                  <i class="fa fa-star"></i>
+                {% else %}
+                  <i class="fa fa-star-o"></i>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <h3 class="review-title">{{ review.subject }}</h3>
+            <p class="review-text">{{ review.review }}</p>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="review-empty-state">
+          <div class="review-empty-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <p class="review-empty-title">Belum ada ulasan.</p>
+          <p class="review-empty-text">Jadilah pembeli pertama yang memberikan ulasan.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+<!-- ========================= SECTION CONTENT END// ========================= -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const qtyInput = document.getElementById('qty-input');
+  const qtyMinus = document.querySelector('.qty-minus');
+  const qtyPlus = document.querySelector('.qty-plus');
+
+  if (qtyMinus && qtyInput) {
+    qtyMinus.addEventListener('click', function(e) {
+      e.preventDefault();
+      const current = parseInt(qtyInput.value) || 1;
+      if (current > 1) {
+        qtyInput.value = current - 1;
+      }
+    });
+  }
+
+  if (qtyPlus && qtyInput) {
+    qtyPlus.addEventListener('click', function(e) {
+      e.preventDefault();
+      const current = parseInt(qtyInput.value) || 1;
+      if (current < 999) {
+        qtyInput.value = current + 1;
+      }
+    });
+  }
+});
+</script>

@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="cache-control" content="max-age=604800">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>Aurelia Fashion | Fashion Store</title>
+
+    <link rel="shortcut icon" href="{% static 'images/Logito.jpg' %}" type="image/x-icon">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="{% static 'fonts/fontawesome/css/all.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- CSS -->
+    <link href="{% static 'css/ui.css' %}" rel="stylesheet">
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+    <link href="{% static 'css/custom.css' %}" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    {% include 'includes/navbar.html' %}
+
+    <!-- Alert Modern -->
+    {% include 'includes/alerts.html' %}
+
+    <!-- Content -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- Footer -->
+    {% include 'includes/footer.html' %}
+
+
+    <!-- =================== Javascript =================== -->
+
+    <script src="{% static 'js/jquery-2.0.0.min.js' %}"></script>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!-- Toast Notification -->
+
+    <script>
+
+        // Tombol Close
+        document.querySelectorAll('.toast-close').forEach(function(btn){
+
+            btn.onclick = function(){
+
+                this.parentElement.remove();
+
+            }
+
+        });
+
+        // Hilang otomatis setelah 3 detik
+
+        setTimeout(function(){
+
+            document.querySelectorAll('.custom-toast').forEach(function(toast){
+
+                toast.style.opacity='0';
+
+                toast.style.transform='translateX(100px)';
+
+                setTimeout(function(){
+
+                    toast.remove();
+
+                },400);
+
+            });
+
+        },3000);
+
+    </script>
+
+</body>
+
+</html>
